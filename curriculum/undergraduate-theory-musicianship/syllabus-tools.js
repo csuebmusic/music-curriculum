@@ -1,10 +1,10 @@
 /* ============================================================
    syllabus-tools.js
-   instructor panel + print-to-PDF for the Theory & Musicianship
+   instructor panel + PDF download for the Theory & Musicianship
    syllabi. fills the Term and Contact grids, dates the course
    schedule when the term typed is in TERMS, remembers entries per course on
-   the device, and prints the page as a PDF (theory-musicianship.css
-   hides the panel and the back-link in print).
+   the device, and downloads the page as a PDF built by
+   syllabus-pdf.js.
 
    one include per syllabus, just before </body>:
      <script src="syllabus-tools.js" defer></script>
@@ -21,6 +21,7 @@
     { name: 'Spring 2027', start: '2027-01-19', recess: '2027-03-29' }
   ];
 
+  var BASE = document.currentScript && document.currentScript.src || document.baseURI;
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   var OFFSET = { mon: 0, tue: 1, wed: 2, thu: 3, sun: 6 };
@@ -249,12 +250,48 @@
     render();
     aside.addEventListener('input', function () { render(); save(); });
 
+    /* ---- pdf: the builder loads when the panel is first used ---- */
+    var ready;
+    function loadBuilder() {
+      if (!ready) {
+        var files = window.buildSyllabusPdf ? [] : ['pdf/pdfkit.min.js', 'pdf/fonts.js', 'syllabus-pdf.js'];
+        ready = files.reduce(function (before, file) {
+          return before.then(function () {
+            return new Promise(function (resolve, reject) {
+              var s = document.createElement('script');
+              s.src = new URL(file, BASE).href;
+              s.onload = resolve;
+              s.onerror = function () { reject(new Error(file)); };
+              document.head.appendChild(s);
+            });
+          });
+        }, Promise.resolve());
+        ready.catch(function () { ready = null; });
+      }
+      return ready;
+    }
+    aside.addEventListener('focusin', function () { loadBuilder().catch(function () {}); });
+
     $('download').addEventListener('click', function () {
-      var prev = document.title;
-      var term = $('term').value.trim();
-      document.title = title.replace(/\s*\u2014\s*/, ' ') + (term ? ', ' + term : '') + ' syllabus';
-      window.print();
-      setTimeout(function () { document.title = prev; }, 500);
+      var button = this;
+      var name = title.replace(/\s*\u2014\s*/, ' ') + ($('term').value.trim() ? ' ' + $('term').value.trim() : '') + ' syllabus';
+      button.disabled = true;
+      button.textContent = 'building pdf\u2026';
+      loadBuilder().then(function () { return window.buildSyllabusPdf(); }).then(function (blob) {
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = name.replace(/[^\w\u00c0-\u024f .-]+/g, ' ').replace(/ +/g, ' ') + '.pdf';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
+        $('saved').textContent = 'pdf downloaded';
+      }).catch(function () {
+        $('saved').textContent = 'the pdf could not be built. reload the page and try again.';
+      }).then(function () {
+        button.disabled = false;
+        button.textContent = 'download pdf';
+      });
     });
   }
 
