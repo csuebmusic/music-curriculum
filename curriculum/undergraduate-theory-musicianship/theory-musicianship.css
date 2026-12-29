@@ -821,6 +821,17 @@ nav a { border-bottom: none; }
 .due-item{display:block;}
 .due-item + .due-item{margin-top:.25rem;}
 .due-day{font-family:var(--mono);font-size:.76rem;font-weight:700;color:var(--accent);display:block;}
+@media (max-width:600px){
+  .sched-table{font-size:.82rem;}
+  .sched-table th,.sched-table td{padding:.5rem .22rem;}
+  .sched-table th{font-size:.62rem;}
+  .sched-table th:first-child{width:46px;}
+  .sched-table tr td.wk{white-space:normal;}
+  .sched-table .wk-dates{font-size:.64rem;}
+  .sched-table th.due-head{width:32%;}
+  .sched-table tr.exam td{font-size:.68rem;}
+  .sched-table tr td.due,.sched-table tr.exam td.due{font-size:.8rem;}
+}
 .week-note{display:block;font-size:.84rem;font-style:italic;color:var(--ink-soft);}
 .sched-table tr.recess td{font-family:var(--serif);font-size:.88rem;font-style:italic;color:var(--ink-soft);background:var(--canvas);}
 @media (max-width:1240px){
@@ -829,6 +840,7 @@ nav a { border-bottom: none; }
 @media print{
   .syllabus-tools,.back-link{display:none !important;}
   body.has-term .info-row.is-blank{display:none;}
+  .syllabus-section > p:has(+ div){break-after:avoid;}
   body{background:#fff !important;}
   body.doc-single main{max-width:none;width:auto;border:none;padding:0;margin:0;}
   main a{border-bottom:none !important;}
