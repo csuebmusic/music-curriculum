@@ -698,9 +698,6 @@ hr.div, .section-divider {
 .deadline-grid.day-split.solo-grid td:nth-child(2) { background: #f4f3f1; }
 .deadline-grid.day-split.solo-grid td:nth-child(3) { background: var(--paper); }
 /* MUS 108 grids add a Sunday column: shade Monday (the third column), keep Sun and Wed white */
-.deadline-grid.day-split.solo-grid.sun-col td:nth-child(2) { background: var(--paper); }
-.deadline-grid.day-split.solo-grid.sun-col td:nth-child(3) { background: #f4f3f1; }
-.deadline-grid.day-split.solo-grid.sun-col td:nth-child(4) { background: var(--paper); }
 .deadline-grid.day-split.solo-grid.sun-col tr.conflict-row td { background: var(--accent-tint); }
 .deadline-grid.day-split .day-label { font-family: var(--mono); font-size: 0.7rem; color: var(--ink-soft); }
 .day-label { font-family: var(--mono); color: var(--ink-soft); }
@@ -810,12 +807,28 @@ nav a { border-bottom: none; }
 .syllabus-tools button:hover{background:#5a1922;}
 .syllabus-tools .st-saved{font-family:var(--mono);font-size:.6rem;color:var(--ink-soft);
   margin-top:8px;text-align:center;min-height:1em;}
+.syllabus-tools h2 ~ h2{margin-top:20px;padding-top:14px;border-top:1px solid var(--rule);}
+.syllabus-tools .st-note{font-family:var(--serif);font-size:.76rem;line-height:1.45;color:var(--ink-soft);margin-top:10px;}
+.syllabus-tools .st-warn{color:var(--accent);}
 .info-value.is-empty{color:var(--ink-soft);}
+
+/* course schedule: dated weeks, due column, recess row */
+.sched-table tr td.wk{white-space:nowrap;text-transform:none;}
+.sched-table .wk-dates{display:block;font-size:.72rem;}
+.sched-table th.due-head{width:34%;}
+.sched-table tr td.due,.sched-table tr.exam td.due{font-family:var(--serif);font-weight:400;font-size:.88rem;
+  text-transform:none;color:var(--ink);}
+.due-item{display:block;}
+.due-item + .due-item{margin-top:.25rem;}
+.due-day{font-family:var(--mono);font-size:.76rem;font-weight:700;color:var(--accent);display:block;}
+.week-note{display:block;font-size:.84rem;font-style:italic;color:var(--ink-soft);}
+.sched-table tr.recess td{font-family:var(--serif);font-size:.88rem;font-style:italic;color:var(--ink-soft);background:var(--canvas);}
 @media (max-width:1240px){
   .syllabus-tools{position:static;width:auto;max-width:var(--measure);margin:0 auto 18px;box-shadow:none;}
 }
 @media print{
   .syllabus-tools,.back-link{display:none !important;}
+  body.has-term .info-row.is-blank{display:none;}
   body{background:#fff !important;}
   body.doc-single main{max-width:none;width:auto;border:none;padding:0;margin:0;}
   main a{border-bottom:none !important;}

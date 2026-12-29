@@ -37,6 +37,8 @@ Curriculum documentation for the Theory and Musicianship sequence leading to the
 ## Supporting files
 
 - `theory-musicianship.css`: the shared stylesheet for the framework documents and syllabi.
-- `syllabus-tools.js`: the instructor details panel and print-to-PDF control on the twelve syllabi.
+- `syllabus-tools.js`: the instructor panel on the twelve syllabi. It holds the term, meeting, and contact fields, dates the course schedule from the term, and prints the page to PDF. Term dates are in the `TERMS` list at the top of the file, one entry per term.
+
+The due items in each syllabus schedule match the deadline grids in the instructor's companion. A change to a grid is made in both.
 
 Updated Fall 2026.
