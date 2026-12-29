@@ -82,8 +82,8 @@
 
     var hints = {
       'term': 'Spring 2027',
-      'meets': 'days, start to end time',
-      'room': 'building / room',
+      'meets': 'MoWe 11:00 AM\u201312:40 PM',
+      'room': 'MB 2089',
       'final-exam': 'day, date, time',
       'final-project': 'day, date, time',
       'instructor': 'name',
